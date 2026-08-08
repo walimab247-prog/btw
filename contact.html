@@ -13,7 +13,9 @@
   <meta property="og:url" content="https://bitwaytoken.news/contact.html">
   <meta property="og:image" content="https://bitwaytoken.news/assets/img/blue-themed-circuit-board-with-chip_23-2148284288.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link href="assets/css/css2.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
   <link href="assets/css/styles.css" rel="stylesheet">
   <link href="assets/css/site.css" rel="stylesheet">
 </head>
@@ -45,7 +47,7 @@
     <div class="w-content-width mx-auto">
       <div class="prose card rounded p-6 md:p-10">
         <p>Use the form below to reach the editorial team, or email us directly at <a href="mailto:editorial@bitwaytoken.news">editorial@bitwaytoken.news</a>. For general enquiries you can also use <a href="mailto:support@bitwaytoken.news">support@bitwaytoken.news</a>. We aim to respond within a few business days.</p>
-        <form data-contact-form class="flex flex-col gap-4 mt-6" novalidate>
+        <form data-contact-form data-recipient="editorial@bitwaytoken.news" class="flex flex-col gap-4 mt-6" novalidate>
           <label class="flex flex-col gap-1 text-sm font-medium">Name
             <input class="form-field" type="text" name="name" placeholder="Your name" required minlength="2" autocomplete="name">
           </label>
@@ -56,7 +58,7 @@
             <textarea class="form-field" name="message" rows="6" placeholder="Your message, question, or correction" required minlength="10"></textarea>
           </label>
           <div>
-            <button type="submit" class="group flex items-center justify-center h-10 px-6 text-sm rounded cursor-pointer primary-button text-primary-cta-text">Send message</button>
+            <button type="submit" class="group flex items-center justify-center h-10 px-6 text-sm rounded cursor-pointer primary-button text-primary-cta-text">Open email draft</button>
           </div>
           <p class="hidden info-note" data-form-status role="status"></p>
         </form>

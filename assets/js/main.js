@@ -128,7 +128,7 @@
     render();
   }
 
-  /* ---------- Contact form (client-side confirmation only) ---------- */
+  /* ---------- Contact form (opens the visitor's email client via mailto) ---------- */
   var contactForm = document.querySelector("[data-contact-form]");
   if (contactForm) {
     contactForm.addEventListener("submit", function (e) {
@@ -138,10 +138,20 @@
         contactForm.reportValidity();
         return;
       }
-      contactForm.reset();
+      var recipient = contactForm.getAttribute("data-recipient") || "";
+      var name = (contactForm.querySelector("[name='name']") || {}).value || "";
+      var email = (contactForm.querySelector("[name='email']") || {}).value || "";
+      var message = (contactForm.querySelector("[name='message']") || {}).value || "";
+      var subject = "Website enquiry from " + name;
+      var body = message + "\n\n— " + name + " (" + email + ")";
+      window.location.href =
+        "mailto:" + encodeURIComponent(recipient) +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
       if (status) {
         status.textContent =
-          "Thank you. Your message has been recorded. The editorial team will reply to the email address you provided.";
+          "Your email client should now open with your message pre-filled. If it does not, please email us directly at " +
+          recipient + ".";
         status.classList.remove("hidden");
       }
     });
